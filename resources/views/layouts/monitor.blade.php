@@ -24,6 +24,7 @@
             <ul class="navbar-nav">
                 <li class="nav-item"><a class="nav-link {{ Request::is('monitor/app') ? 'active font-weight-bold' : '' }}" href="{{ route('monitor.app') }}">App</a></li>
                 <li class="nav-item"><a class="nav-link {{ Request::is('monitor/server') ? 'active font-weight-bold' : '' }}" href="{{ route('monitor.server') }}">Server</a></li>
+                <li class="nav-item"><a class="nav-link {{ Request::is('monitor/aiops') ? 'active font-weight-bold' : '' }}" href="{{ route('monitor.aiops') }}">AIOps</a></li>
             </ul>
             <span class="ml-auto text-muted small"><span id="mon-dot" class="mon-dot"></span> <span id="mon-updated">loading…</span></span>
         </div>

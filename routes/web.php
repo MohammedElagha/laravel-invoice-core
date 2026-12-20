@@ -22,6 +22,8 @@ Route::prefix('monitor')->group(function () {
     Route::get('/app', [\App\Http\Controllers\Monitor\AppMonitorController::class, 'index'])->name('monitor.app');
     Route::get('/app/data', [\App\Http\Controllers\Monitor\AppMonitorController::class, 'data'])->name('monitor.app.data');
     Route::get('/server', [\App\Http\Controllers\Monitor\ServerMonitorController::class, 'index'])->name('monitor.server');
+    Route::get('/aiops', [\App\Http\Controllers\Monitor\AiOpsController::class, 'index'])->name('monitor.aiops');
+    Route::get('/aiops/data', [\App\Http\Controllers\Monitor\AiOpsController::class, 'data'])->name('monitor.aiops.data');
     Route::get('/server/data', [\App\Http\Controllers\Monitor\ServerMonitorController::class, 'data'])->name('monitor.server.data');
 });
 
