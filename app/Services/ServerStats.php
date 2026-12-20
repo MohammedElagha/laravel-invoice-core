@@ -99,7 +99,13 @@ class ServerStats
             return [];
         }
 
-        $size = filesize($path);
+        $size = (int) filesize($path);
+        if ($size === 0) {
+            fclose($fh);
+
+            return [];
+        }
+
         $read = min($size, 65536);
         fseek($fh, $size - $read);
         $chunk = (string) fread($fh, $read);

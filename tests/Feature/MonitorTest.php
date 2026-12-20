@@ -66,5 +66,9 @@ class MonitorTest extends TestCase
         file_put_contents($file, implode("\n", range(1, 100)) . "\n");
         $this->assertSame(['99', '100'], $stats->tail($file, 2));
         unlink($file);
+
+        $empty = tempnam(sys_get_temp_dir(), 'mon');
+        $this->assertSame([], $stats->tail($empty));
+        unlink($empty);
     }
 }
