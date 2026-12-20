@@ -59,3 +59,42 @@ jobs:
           sudo systemctl reload php-fpm
           REMOTE
           rm -f key.pem
+
+  health-check:
+    needs: deploy
+    runs-on: ubuntu-latest
+    steps:
+      - name: Health check on server (via SSH, localhost)
+        env:
+          SSH_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+          APP_HOST: invoices-shop.duckdns.org
+        run: |
+          install -m 600 /dev/null key.pem
+          printf '%s\n' "$SSH_KEY" > key.pem
+          ssh -i key.pem -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new \
+            "$SSH_USER@$SSH_HOST" "APP_HOST=$APP_HOST bash -s" <<'REMOTE'
+          for i in $(seq 1 10); do
+            code=$(curl -s -o /tmp/health.json -w '%{http_code}' -H "Host: $APP_HOST" http://127.0.0.1/health || true)
+            echo "attempt $i: HTTP $code $(cat /tmp/health.json 2>/dev/null)"
+            [ "$code" = "200" ] && exit 0
+            sleep 3
+          done
+          echo "Health check FAILED"; exit 1
+          REMOTE
+          status=$?
+          rm -f key.pem
+          exit $status
+
+      - name: Public availability check (only when the site is reachable)
+        if: vars.HEALTHCHECK_URL != ''
+        run: |
+          for i in $(seq 1 10); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 10 "${{ vars.HEALTHCHECK_URL }}" || true)
+            echo "attempt $i: HTTP $code"
+            [ "$code" = "200" ] && exit 0
+            sleep 5
+          done
+          echo "Public health check FAILED"; exit 1
+

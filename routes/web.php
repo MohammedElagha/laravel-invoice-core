@@ -13,6 +13,9 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
+// Health check (used by CI/CD after deploy and by uptime monitors)
+Route::get('/health', \App\Http\Controllers\HealthController::class)->name('health');
+
 // Get all items
 Route::post('/items', [
     \App\Http\Controllers\ItemController::class,
