@@ -7,7 +7,7 @@ class ServerStats
     public const LOGS = [
         'nginx_access' => '/var/log/nginx/access.log',
         'nginx_error' => '/var/log/nginx/error.log',
-        'php_fpm_error' => '/var/log/php-fpm/www-error.log',
+        'php_fpm_error' => '/var/log/php-fpm/error.log',
     ];
 
     public function snapshot(): array
