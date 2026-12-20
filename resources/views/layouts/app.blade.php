@@ -16,10 +16,10 @@
     @stack('page_css')
 </head>
 
-<body class="hold-transition sidebar-mini layout-fixed">
+<body class="hold-transition sidebar-mini layout-fixed @yield('body_class')">
 <div class="wrapper">
     <!-- Main Header -->
-    <nav class="main-header navbar navbar-expand navbar-white navbar-light">
+    <nav class="main-header navbar navbar-expand @yield('navbar_class', 'navbar-white navbar-light')">
         <!-- Left navbar links -->
         <ul class="navbar-nav">
             <li class="nav-item">
