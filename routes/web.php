@@ -16,6 +16,15 @@ use Illuminate\Support\Facades\Route;
 // Health check (used by CI/CD after deploy and by uptime monitors)
 Route::get('/health', \App\Http\Controllers\HealthController::class)->name('health');
 
+// Ops monitoring (public, no login)
+Route::prefix('monitor')->group(function () {
+    Route::redirect('/', '/monitor/app');
+    Route::get('/app', [\App\Http\Controllers\Monitor\AppMonitorController::class, 'index'])->name('monitor.app');
+    Route::get('/app/data', [\App\Http\Controllers\Monitor\AppMonitorController::class, 'data'])->name('monitor.app.data');
+    Route::get('/server', [\App\Http\Controllers\Monitor\ServerMonitorController::class, 'index'])->name('monitor.server');
+    Route::get('/server/data', [\App\Http\Controllers\Monitor\ServerMonitorController::class, 'data'])->name('monitor.server.data');
+});
+
 // Get all items
 Route::post('/items', [
     \App\Http\Controllers\ItemController::class,

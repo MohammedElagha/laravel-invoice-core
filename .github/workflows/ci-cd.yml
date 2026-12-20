@@ -78,7 +78,11 @@ jobs:
           for i in $(seq 1 10); do
             code=$(curl -s -o /tmp/health.json -w '%{http_code}' -H "Host: $APP_HOST" http://127.0.0.1/health || true)
             echo "attempt $i: HTTP $code $(cat /tmp/health.json 2>/dev/null)"
-            [ "$code" = "200" ] && exit 0
+            if [ "$code" = "200" ]; then
+              mon=$(curl -s -o /dev/null -w '%{http_code}' -H "Host: $APP_HOST" http://127.0.0.1/monitor/app/data || true)
+              echo "monitor data endpoint: HTTP $mon"
+              [ "$mon" = "200" ] && exit 0
+            fi
             sleep 3
           done
           echo "Health check FAILED"; exit 1
